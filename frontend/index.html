@@ -1,78 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MooID — Know Your Herd</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MooID — Know Your Herd</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <!-- ─── HERO ──────────────────────────────── -->
-<div class="hero">
-  <div class="hero-blob"></div>
-  <div class="hero-blob-2"></div>
-
+<header class="hero">
   <nav>
     <a class="logo" href="#">
       <span class="logo-word-moo">Moo</span><span class="logo-word-id">ID</span>
     </a>
     <span class="nav-badge">
       <span class="nav-dot"></span>
-      20 Breeds in Database
+      26 Indian Breeds in Database
     </span>
   </nav>
 
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-kicker">AI-Powered Livestock Intelligence</div>
-
       <h1 class="hero-headline">
         Know<br>
         <em>the Breed.</em>
         <strong>Own<br>the Field.</strong>
       </h1>
-
       <p class="hero-sub">
-        Upload four photos of any cow, bull, or buffalo. Our AI reads body shape, 
-        coat markings, hump geometry, and breed-specific traits — and names the 
+        Upload four photos of any cow, bull, or buffalo. Our AI reads body shape,
+        coat markings, hump geometry, and breed-specific traits — and names the
         breed with detailed field notes in seconds.
       </p>
-
       <div class="hero-cta">
         <button class="btn-primary" onclick="document.getElementById('upload-section').scrollIntoView({behavior:'smooth'})">
-          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           Identify a Breed
         </button>
         <button class="btn-ghost" onclick="document.querySelector('.how-section').scrollIntoView({behavior:'smooth'})">
-          How it works
-          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          How it works ↓
         </button>
       </div>
     </div>
 
-    <!-- Side stat cards -->
     <div class="hero-panel">
       <div class="hero-stat-card">
-        <span class="hero-stat-num">20<sup>+</sup></span>
-        <span class="hero-stat-label">Breeds Covered</span>
-      </div>
-      <div class="hero-stat-card">
-        <span class="hero-stat-num" style="color:var(--terracotta)">13</span>
+        <span class="hero-stat-num">26</span>
         <span class="hero-stat-label">Indian Breeds</span>
       </div>
       <div class="hero-stat-card">
-        <span class="hero-stat-num" style="color:var(--forest)">4</span>
+        <span class="hero-stat-num">20 / 6</span>
+        <span class="hero-stat-label">Cattle / Buffalo</span>
+      </div>
+      <div class="hero-stat-card">
+        <span class="hero-stat-num">4</span>
         <span class="hero-stat-label">Photos Required</span>
       </div>
     </div>
   </div>
-
-  <div class="hero-cut"></div>
-</div>
+</header>
 
 <!-- ─── PAGE BODY ─────────────────────────── -->
 <div class="page-body">
@@ -97,14 +83,15 @@
   </div>
 
   <!-- ─── UPLOAD ─────────────────────────── -->
-  <div id="upload-section">
+  <section id="upload-section">
     <div class="section-eyebrow">Step 01</div>
     <h2 class="section-title">Upload Your Photos</h2>
     <p class="section-sub">One clear, high-resolution photo per angle. All four perspectives are required for accurate identification.</p>
 
     <div class="filter-btn-container">
-      <button class="filter-btn active" id="fb-all" onclick="setFilter('all')">All Breeds (20)</button>
-      <button class="filter-btn" id="fb-indian" onclick="setFilter('indian')">Indian Breeds (13)</button>
+      <button class="filter-btn active" id="fb-all" onclick="setFilter('all')">All Indian Breeds (26)</button>
+      <button class="filter-btn" id="fb-cattle" onclick="setFilter('cattle')">Cattle (20)</button>
+      <button class="filter-btn" id="fb-buffalo" onclick="setFilter('buffalo')">Buffalo (6)</button>
     </div>
 
     <div id="breed-panel" class="breed-panel">
@@ -116,98 +103,67 @@
     </div>
 
     <div class="tip-box">
-      <svg class="tip-icon" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-      </svg>
-      <div class="tip-text">
-        <strong>Best results tip:</strong> Full-body shots in bright natural daylight. Hold the camera level with the animal. Minimum 800 × 600 px per image.
-      </div>
+      <strong>Best results tip:</strong> Full-body shots in bright natural daylight. Hold the camera level with the animal. Minimum 800 × 600 px per image.
     </div>
 
     <div class="upload-grid">
-      <!-- Front View -->
       <div class="upload-card" id="card-front" onclick="triggerUpload('input-front')">
         <input type="file" id="input-front" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-front','prev-front')">
         <img class="upload-preview" id="prev-front" src="" alt="Front view">
-        <div class="upload-check"></div>
-        <svg class="upload-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
+        <div class="upload-check">✓</div>
+        <div class="upload-icon">📷</div>
         <div class="upload-label">Front View</div>
         <div class="upload-hint">Face &amp; Head</div>
       </div>
 
-      <!-- Back View -->
       <div class="upload-card" id="card-back" onclick="triggerUpload('input-back')">
         <input type="file" id="input-back" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-back','prev-back')">
         <img class="upload-preview" id="prev-back" src="" alt="Back view">
-        <div class="upload-check"></div>
-        <svg class="upload-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
+        <div class="upload-check">✓</div>
+        <div class="upload-icon">📷</div>
         <div class="upload-label">Back View</div>
         <div class="upload-hint">Rear &amp; Tail</div>
       </div>
 
-      <!-- Left Profile -->
       <div class="upload-card" id="card-left" onclick="triggerUpload('input-left')">
         <input type="file" id="input-left" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-left','prev-left')">
         <img class="upload-preview" id="prev-left" src="" alt="Left view">
-        <div class="upload-check"></div>
-        <svg class="upload-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
+        <div class="upload-check">✓</div>
+        <div class="upload-icon">📷</div>
         <div class="upload-label">Left Profile</div>
         <div class="upload-hint">Full Body Left</div>
       </div>
 
-      <!-- Right Profile -->
       <div class="upload-card" id="card-right" onclick="triggerUpload('input-right')">
         <input type="file" id="input-right" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-right','prev-right')">
         <img class="upload-preview" id="prev-right" src="" alt="Right view">
-        <div class="upload-check"></div>
-        <svg class="upload-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
+        <div class="upload-check">✓</div>
+        <div class="upload-icon">📷</div>
         <div class="upload-label">Right Profile</div>
         <div class="upload-hint">Full Body Right</div>
       </div>
     </div>
 
     <button class="analyse-btn" id="analyse-btn" onclick="startAnalysis()" disabled>
-      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       Identify Breed
     </button>
-  </div>
+  </section>
 
   <!-- ─── LOADING ────────────────────────── -->
-  <div id="loading-section">
-    <div class="loader-graphic">
-      <div class="loader-ring loader-ring-1"></div>
-      <div class="loader-ring loader-ring-2"></div>
-      <div class="loader-ring loader-ring-3"></div>
-    </div>
+  <section id="loading-section">
+    <div class="spinner"></div>
     <div class="loading-text">Reading the Animal…</div>
     <p class="loading-sub">AI is evaluating body shape, coat markings, hump geometry, and breed-specific physiological traits across your four photos.</p>
-    <div class="loading-dots">
-      <span></span><span></span><span></span><span></span>
-    </div>
-  </div>
+  </section>
 
   <!-- ─── RESULT ─────────────────────────── -->
-  <div id="result-section">
+  <section id="result-section">
     <div class="result-card">
       <div class="result-header">
-        <div class="result-title-group">
-          <div class="result-breed-name" id="res-name">Breed Name</div>
-          <div class="result-meta">
-            <span class="result-confidence" id="res-confidence">Confidence</span>
-            <span class="result-badge indian" id="res-indian-badge" style="display:none;">🇮🇳 Indian Breed</span>
-          </div>
+        <div class="result-breed-name" id="res-name">Breed Name</div>
+        <div class="result-meta">
+          <span class="result-confidence" id="res-confidence">Confidence</span>
+          <span class="result-badge indian" id="res-indian-badge" style="display:none;">🇮🇳 Indian Breed</span>
         </div>
       </div>
 
@@ -233,39 +189,39 @@
 
       <button class="try-again-btn" onclick="resetApp()">Analyse Another Animal</button>
     </div>
-  </div>
+  </section>
 
   <!-- ─── HOW IT WORKS ──────────────────── -->
-  <div class="how-section">
-    <div class="section-eyebrow" style="justify-content:center;">The Process</div>
+  <section class="how-section">
+    <div class="section-eyebrow">The Process</div>
     <h3 class="section-title">How It Works</h3>
     <p class="section-sub">Four stages from field photo to complete breed report.</p>
     <div class="how-grid">
-      <div class="how-item" data-step="1">
+      <div class="how-item">
         <div class="how-num">01</div>
         <div class="how-title">Capture Photos</div>
         <div class="how-desc">Upload four clear, high-resolution photos — front, back, and both side profiles of the animal.</div>
       </div>
-      <div class="how-item" data-step="2">
+      <div class="how-item">
         <div class="how-num">02</div>
         <div class="how-title">On-Device Check</div>
         <div class="how-desc">A local TensorFlow model instantly confirms the presence and clarity of the animal before submission.</div>
       </div>
-      <div class="how-item" data-step="3">
+      <div class="how-item">
         <div class="how-num">03</div>
         <div class="how-title">Cloud AI Reads It</div>
         <div class="how-desc">Gemini processes images against biological taxonomy, zoological breed markers, and morphological traits.</div>
       </div>
-      <div class="how-item" data-step="4">
+      <div class="how-item">
         <div class="how-num">04</div>
         <div class="how-title">Field Report</div>
         <div class="how-desc">Receive breed, confidence score, origin, dairy stats, fun facts, and detailed characteristic ratings.</div>
       </div>
     </div>
-  </div>
+  </section>
 
 </main>
-</div><!-- /page-body -->
+</div>
 
 <footer>
   <strong>MooID</strong> &nbsp;·&nbsp; Know Your Herd &nbsp;·&nbsp; Powered by <a href="#">Gemini API</a>
@@ -511,154 +467,269 @@ const BREEDS = [
     ]
   },
   {
-    name: "Holstein-Friesian", isIndian: false,
-    origin: "Netherlands (North Holland & Friesland)",
-    type: "Dairy Breed",
-    milk: "25–35 litres/day",
-    lifespan: "15–20 years",
-    weight: "580–680 kg",
-    region: "Worldwide — USA, Europe, India, Australia",
-    color: "Black & White patches",
-    description: "The world's highest milk-producing cattle breed. Originating from the Netherlands, it is now found on dairy farms across every continent. Recognisable by its distinctive black-and-white coat pattern, the Holstein is the backbone of modern commercial dairy farming. Each cow's spot pattern is completely unique.",
-    funfact: "A single Holstein cow holds the world record for milk — over 30,000 kg in one year! That's enough to fill a small swimming pool.",
-    stats: [
-      { name: "Milk Production", val: 98, color: "#2d5a3d" },
-      { name: "Heat Tolerance",  val: 40, color: "#c05621" },
-      { name: "Disease Resistance", val: 62, color: "#2563eb" },
-      { name: "Temperament (Calm)", val: 78, color: "#d97706" },
-    ]
-  },
-  {
-    name: "Jersey", isIndian: false,
-    origin: "Jersey Island, English Channel",
-    type: "Dairy Breed",
-    milk: "15–20 litres/day",
-    lifespan: "15–20 years",
-    weight: "350–450 kg",
-    region: "USA, UK, Australia, New Zealand, India",
-    color: "Light brown to fawn, sometimes darker",
-    description: "The second most popular dairy breed in the world. Despite being small, Jersey cows produce milk with the highest butterfat content (4.5–5.5%) of any breed. They are gentle, curious, and remarkably efficient feed converters. Jersey cattle adapt well to hot climates.",
-    funfact: "Jersey cows have the largest eyes relative to body size of any cattle breed — giving them their characteristic gentle, doe-eyed look!",
-    stats: [
-      { name: "Milk Production", val: 72, color: "#2d5a3d" },
-      { name: "Heat Tolerance",  val: 68, color: "#c05621" },
-      { name: "Disease Resistance", val: 70, color: "#2563eb" },
-      { name: "Temperament (Calm)", val: 92, color: "#d97706" },
-    ]
-  },
-  {
-    name: "Angus", isIndian: false,
-    origin: "Aberdeenshire & Angus, Scotland",
-    type: "Beef Breed",
-    milk: "5–8 litres/day",
-    lifespan: "12–15 years",
-    weight: "500–700 kg",
-    region: "USA, UK, Australia, New Zealand, South America",
-    color: "Solid black (or red in Red Angus)",
-    description: "The world's most popular beef breed, renowned for producing exceptionally well-marbled, tender meat. Naturally polled (hornless), Angus cattle are easy to handle and adaptable to a wide range of climates. First developed in northeastern Scotland and exported to the USA in the 1870s.",
-    funfact: "Angus cattle are naturally hornless (polled) — a rare genetic trait! This makes them much safer and easier to handle without any dehorning.",
-    stats: [
-      { name: "Milk Production", val: 30, color: "#2d5a3d" },
-      { name: "Heat Tolerance",  val: 60, color: "#c05621" },
-      { name: "Disease Resistance", val: 78, color: "#2563eb" },
-      { name: "Temperament (Calm)", val: 85, color: "#d97706" },
-    ]
-  },
-  {
-    name: "Brahman", isIndian: false,
-    origin: "USA (developed from Indian Zebu breeds)",
-    type: "Beef Breed",
-    milk: "4–7 litres/day",
-    lifespan: "15–20 years",
-    weight: "450–800 kg",
-    region: "USA, Brazil, Australia, South Africa, Southeast Asia",
-    color: "Light grey to dark grey; sometimes reddish",
-    description: "Developed in the USA by crossbreeding several Indian Zebu breeds — primarily Gir, Kankrej, and Ongole. Easily recognised by its large hump, drooping ears, and loose skin under the neck. The most popular beef breed in the American South, extraordinarily resilient in extreme heat and drought.",
-    funfact: "The Brahman's large hump is made of muscle, not fat! It stores energy to help the animal survive long periods without food — like a camel's hump but made of muscle!",
-    stats: [
-      { name: "Milk Production", val: 25, color: "#2d5a3d" },
-      { name: "Heat Tolerance",  val: 97, color: "#c05621" },
-      { name: "Disease Resistance", val: 93, color: "#2563eb" },
-      { name: "Temperament (Calm)", val: 60, color: "#d97706" },
-    ]
-  },
-  {
-    name: "Simmental", isIndian: false,
-    origin: "Simme Valley, Bern, Switzerland",
-    type: "Dual Purpose (Milk & Beef)",
-    milk: "18–25 litres/day",
-    lifespan: "15–20 years",
-    weight: "600–800 kg",
-    region: "Europe, USA, Canada, South Africa, Australia, Brazil",
-    color: "Yellow-red to dark red, with white patches",
-    description: "One of the oldest and most widely distributed cattle breeds in the world, originating in the Simme Valley of Switzerland. A true dual-purpose breed — large enough to provide excellent beef yields while also being a high-volume milk producer. Used extensively in crossbreeding programmes worldwide.",
-    funfact: "Simmental is one of the TOP 5 most numerous cattle breeds in the world — with over 40 million registered animals across more than 100 countries!",
-    stats: [
-      { name: "Milk Production", val: 80, color: "#2d5a3d" },
-      { name: "Heat Tolerance",  val: 62, color: "#c05621" },
-      { name: "Disease Resistance", val: 74, color: "#2563eb" },
-      { name: "Temperament (Calm)", val: 85, color: "#d97706" },
-    ]
-  },
-  {
-    name: "Limousin", isIndian: false,
-    origin: "Limousin & Marche regions, France",
-    type: "Beef Breed",
-    milk: "5–8 litres/day",
-    lifespan: "12–15 years",
-    weight: "550–850 kg",
-    region: "France, UK, USA, Australia, New Zealand, South America",
-    color: "Golden-red to wheat-yellow",
-    description: "One of Europe's oldest and most distinguished beef breeds, originating in the rugged highlands of central France. Its striking golden-red coat and muscular body are immediately recognisable. Produces some of the leanest beef of any European breed — a quality highly prized by chefs and butchers worldwide.",
-    funfact: "Limousin cattle appear in cave paintings in the Lascaux Caves of France — one of the oldest documented cattle breeds in history, depicted over 17,000 years ago!",
-    stats: [
-      { name: "Milk Production", val: 28, color: "#2d5a3d" },
-      { name: "Heat Tolerance",  val: 55, color: "#c05621" },
-      { name: "Disease Resistance", val: 75, color: "#2563eb" },
-      { name: "Temperament (Calm)", val: 65, color: "#d97706" },
-    ]
-  },
-  {
-    name: "Red Sindhi", isIndian: false,
-    origin: "Sindh region, Pakistan",
+    name: "Red Sindhi", isIndian: true,
+    origin: "Sindh region; conserved across India (NBAGR registered)",
     type: "Dairy Breed",
     milk: "8–12 litres/day",
     lifespan: "14–18 years",
     weight: "250–350 kg",
-    region: "Pakistan, India (Kerala, Tamil Nadu, Odisha), Sri Lanka, Brazil",
+    region: "Kerala, Tamil Nadu, Odisha, Uttarakhand (India); Pakistan, Sri Lanka",
     color: "Deep red to reddish-brown",
-    description: "A compact, hardy dairy breed from the Sindh province of Pakistan. One of the most heat-tolerant cattle breeds in the world, invaluable in scorching tropical and arid regions. Produces milk with a fat content of 4.5–5% — exceptionally rich for its size. Widely crossbred globally to improve local breeds.",
-    funfact: "Red Sindhi cows thrive in both the dry deserts of Pakistan AND the humid tropics of Kerala and Sri Lanka — a truly remarkable feat of natural hardiness!",
+    description: "A compact, hardy indigenous Zebu dairy breed conserved across India under NBAGR. One of the most heat-tolerant cattle breeds in the world, invaluable in scorching tropical and humid coastal regions. Produces milk with a fat content of 4.5–5% — exceptionally rich for its size.",
+    funfact: "Red Sindhi cows thrive in both dry arid tracts AND the humid tropics of Kerala and Odisha — a remarkable feat of natural hardiness!",
     stats: [
       { name: "Milk Production", val: 58, color: "#2d5a3d" },
       { name: "Heat Tolerance",  val: 96, color: "#c05621" },
       { name: "Disease Resistance", val: 92, color: "#2563eb" },
       { name: "Temperament (Calm)", val: 90, color: "#d97706" },
     ]
+  },
+  {
+    name: "Khillari", isIndian: true,
+    origin: "Western Maharashtra & Northern Karnataka, India",
+    type: "Draft Breed",
+    milk: "2–3 litres/day",
+    lifespan: "15–20 years",
+    weight: "320–450 kg",
+    region: "Satara, Sangli, Kolhapur, Solapur (Maharashtra); Belagavi, Vijayapura (Karnataka)",
+    color: "Greyish-white to iron-grey",
+    description: "One of Maharashtra and northern Karnataka's fastest and most athletic draught breeds. Recognised by its compact muscular frame, long backward-sweeping pointed horns, and extraordinary endurance over rocky Deccan terrain.",
+    funfact: "Khillari bullocks are famous for their brisk trot and stamina — historically bred by nomadic 'Khillari' pastoralists who moved herds across the Deccan!",
+    stats: [
+      { name: "Milk Production", val: 18, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 93, color: "#c05621" },
+      { name: "Disease Resistance", val: 90, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 68, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Kangayam", isIndian: true,
+    origin: "Kongu Nadu (Tiruppur & Erode), Tamil Nadu, India",
+    type: "Draft Breed",
+    milk: "2–3 litres/day",
+    lifespan: "15–20 years",
+    weight: "340–540 kg",
+    region: "Tiruppur, Erode, Coimbatore, Karur, Dindigul (Tamil Nadu)",
+    color: "Grey to white (bulls dark grey on neck, hump & hindquarters)",
+    description: "An iconic draught breed from the Kongu region of western Tamil Nadu. Bred for heavy agricultural transport and deep-well irrigation work, Kangayam cattle thrive on sparse fodder and intense southern heat.",
+    funfact: "Kangayam calves are born reddish-brown and naturally turn grey-white around 6 months of age!",
+    stats: [
+      { name: "Milk Production", val: 22, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 94, color: "#c05621" },
+      { name: "Disease Resistance", val: 91, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 72, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Amritmahal", isIndian: true,
+    origin: "Old Mysore region, Karnataka, India",
+    type: "Draft Breed",
+    milk: "2–3 litres/day",
+    lifespan: "15–20 years",
+    weight: "318–500 kg",
+    region: "Hassan, Chikmagalur, Chitradurga, Tumkur, Shivamogga (Karnataka)",
+    color: "Steel-grey to dark grey with white markings on face",
+    description: "A royal Mysore draught breed developed from Hallikar and allied southern strains. Famous for its fiery alertness, narrow forehead, long curved horns, and unmatched speed and endurance under heavy loads.",
+    funfact: "Literally meaning 'Department of Milk' in Kannada/Hindi, the Amritmahal herd was maintained by the Wadiyar rulers of Mysore to supply fast supply-train bullocks!",
+    stats: [
+      { name: "Milk Production", val: 20, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 91, color: "#c05621" },
+      { name: "Disease Resistance", val: 89, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 62, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Vechur", isIndian: true,
+    origin: "Vechoor, Kottayam district, Kerala, India",
+    type: "Dairy Breed",
+    milk: "2–3 litres/day",
+    lifespan: "15–20 years",
+    weight: "90–170 kg",
+    region: "Kottayam, Alappuzha, Pathanamthitta, Kasaragod (Kerala)",
+    color: "Light red, black, or fawn-and-white",
+    description: "Recognised as the world's smallest cattle breed (~85–100 cm tall). Despite its tiny size and minimal feed requirement, Vechur cows yield rich A2 milk with 4.7–5.8% butterfat and small easily digestible fat globules.",
+    funfact: "The Vechur cow holds the Guinness World Record as the smallest cattle breed on Earth — yet produces more milk per kilogram of feed than large commercial breeds!",
+    stats: [
+      { name: "Milk Production", val: 32, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 93, color: "#c05621" },
+      { name: "Disease Resistance", val: 94, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 95, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Malnad Gidda", isIndian: true,
+    origin: "Western Ghats (Malnad region), Karnataka, India",
+    type: "Dual Purpose (Milk & Draft)",
+    milk: "2–4 litres/day",
+    lifespan: "14–18 years",
+    weight: "80–180 kg",
+    region: "Shivamogga, Chikkamagaluru, Udupi, Uttara Kannada, Kodagu (Karnataka)",
+    color: "Black, dark brown, or red with white markings",
+    description: "A hardy dwarf hill cattle breed adapted to the heavy-rainfall forests of Karnataka's Western Ghats. Thrives on forest grazing with virtually zero stall feeding while producing nutrient-dense A2 milk and valuable manure.",
+    funfact: "Malnad Gidda cattle can climb steep, muddy monsoon slopes effortlessly and show extraordinary natural resistance to tick-borne and tropical diseases!",
+    stats: [
+      { name: "Milk Production", val: 28, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 88, color: "#c05621" },
+      { name: "Disease Resistance", val: 96, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 86, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Pulikulam", isIndian: true,
+    origin: "Pulikulam, Sivaganga district, Tamil Nadu, India",
+    type: "Draft Breed",
+    milk: "1–3 litres/day",
+    lifespan: "14–18 years",
+    weight: "250–350 kg",
+    region: "Madurai, Sivagangai, Virudhunagar, Theni (Tamil Nadu)",
+    color: "Dark grey to black (females lighter grey)",
+    description: "A compact, agile indigenous breed maintained in large migratory herds across southern Tamil Nadu. Renowned for field penning (organic fertilization), draught agility, and the traditional Jallikattu festival.",
+    funfact: "Pulikulam herds are grazed across harvested paddy fields in groups of hundreds, naturally fertilizing farmland across districts!",
+    stats: [
+      { name: "Milk Production", val: 15, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 94, color: "#c05621" },
+      { name: "Disease Resistance", val: 92, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 58, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Dangi", isIndian: true,
+    origin: "Dangs (Gujarat) & Sahyadri Hills (Maharashtra), India",
+    type: "Draft Breed",
+    milk: "2–3 litres/day",
+    lifespan: "14–18 years",
+    weight: "300–550 kg",
+    region: "Dangs (Gujarat); Nashik, Ahmednagar, Thane, Palghar (Maharashtra)",
+    color: "Distinctive black-and-white or red-and-white broken coat",
+    description: "A heavy-rainfall hill draught breed of the Sahyadri ranges. Its skin secretes an oily protective coating that repels continuous monsoon rain, making Dangi cattle ideal for wet paddy cultivation and hilly terrain.",
+    funfact: "Dangi cattle have a natural oily skin secretion that acts like a built-in raincoat during intense Western Ghats monsoons!",
+    stats: [
+      { name: "Milk Production", val: 24, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 87, color: "#c05621" },
+      { name: "Disease Resistance", val: 92, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 84, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Jaffarabadi Buffalo", isIndian: true,
+    origin: "Saurashtra (Gir & Junagadh), Gujarat, India",
+    type: "Dairy Breed (Buffalo)",
+    milk: "12–18 litres/day",
+    lifespan: "15–20 years",
+    weight: "450–700 kg",
+    region: "Amreli, Bhavnagar, Junagadh, Porbandar, Rajkot (Gujarat)",
+    color: "Jet black with heavy drooping curled horns",
+    description: "The heaviest Indian buffalo breed, native to the Gir forest periphery in Saurashtra, Gujarat. Recognised by its massive head, prominent forehead, and thick horns that droop down along the neck before curling upward.",
+    funfact: "Jaffarabadi is the largest Indian buffalo breed — bulls can weigh over 700 kg while cows produce rich milk with 7–8% fat!",
+    stats: [
+      { name: "Milk Production", val: 78, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 80, color: "#c05621" },
+      { name: "Disease Resistance", val: 84, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 74, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Surti Buffalo", isIndian: true,
+    origin: "Kheda & Vadodara districts, Gujarat, India",
+    type: "Dairy Breed (Buffalo)",
+    milk: "8–12 litres/day",
+    lifespan: "15–18 years",
+    weight: "350–500 kg",
+    region: "Kheda, Anand, Vadodara, Bharuch, Surat (Gujarat)",
+    color: "Black to rusty-brown with two white collar bands",
+    description: "A medium-sized dairy buffalo breed from central Gujarat, prized for economical stall-feeding and high-fat milk (8–12%). Easily identified by its sickle-shaped flat horns and two distinctive white collar markings around the jaw and brisket.",
+    funfact: "Surti buffaloes are famous for two neat white collar bands on their neck and chest — and milk fat levels reaching up to 12%!",
+    stats: [
+      { name: "Milk Production", val: 68, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 82, color: "#c05621" },
+      { name: "Disease Resistance", val: 85, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 88, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Mehsana Buffalo", isIndian: true,
+    origin: "Mehsana & Banaskantha, Gujarat, India",
+    type: "Dairy Breed (Buffalo)",
+    milk: "12–16 litres/day",
+    lifespan: "15–20 years",
+    weight: "400–550 kg",
+    region: "Mehsana, Patan, Banaskantha, Sabarkantha, Gandhinagar (Gujarat)",
+    color: "Black to grey-black",
+    description: "A premier dairy buffalo breed evolved in northern Gujarat from Murrah and Surti ancestry. Valued by Amul and Dudhsagar dairy cooperatives for its long, persistent lactation period and regular calving.",
+    funfact: "Mehsana buffaloes are the backbone of Gujarat's cooperative dairy revolution, combining Murrah's high yield with Surti's efficiency!",
+    stats: [
+      { name: "Milk Production", val: 80, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 81, color: "#c05621" },
+      { name: "Disease Resistance", val: 84, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 86, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Bhadawari Buffalo", isIndian: true,
+    origin: "Bhadawar (Agra & Etawah), Uttar Pradesh & MP, India",
+    type: "Dairy Breed (Buffalo)",
+    milk: "6–10 litres/day",
+    lifespan: "14–18 years",
+    weight: "300–450 kg",
+    region: "Agra, Etawah (Uttar Pradesh); Bhind, Morena, Gwalior (Madhya Pradesh)",
+    color: "Distinctive copper-brown to light fawn",
+    description: "An extraordinarily heat-tolerant, copper-colored buffalo breed from the Chambal ravines of UP and MP. Famous across India for producing the highest butterfat content among buffaloes (8–12%, sometimes higher), ideal for pure ghee.",
+    funfact: "Unlike jet-black buffaloes, Bhadawari buffaloes have a signature copper-brown coat and milk so rich in butterfat (up to 12%) that it's prized for ghee making!",
+    stats: [
+      { name: "Milk Production", val: 58, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 90, color: "#c05621" },
+      { name: "Disease Resistance", val: 89, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 82, color: "#d97706" },
+    ]
+  },
+  {
+    name: "Nili-Ravi Buffalo", isIndian: true,
+    origin: "Sutlej & Ravi river valleys, Punjab, India",
+    type: "Dairy Breed (Buffalo)",
+    milk: "14–20 litres/day",
+    lifespan: "15–20 years",
+    weight: "450–650 kg",
+    region: "Ferozepur, Fazilka, Amritsar, Tarn Taran (Punjab, India)",
+    color: "Black with 'Panch Kalyani' white markings & wall eyes",
+    description: "A high-yielding Punjab dairy buffalo breed famed for its 'Panch Kalyani' markings — white patches on the forehead, muzzle, tail switch, and all four legs — along with striking light-colored wall eyes and tightly curled horns.",
+    funfact: "Nili-Ravi buffaloes are easy to spot by their 'Panch Kalyani' look: five auspicious white markings on the face, muzzle, tail tip, and legs, often paired with pale blue-white wall eyes!",
+    stats: [
+      { name: "Milk Production", val: 84, color: "#2d5a3d" },
+      { name: "Heat Tolerance",  val: 76, color: "#c05621" },
+      { name: "Disease Resistance", val: 82, color: "#2563eb" },
+      { name: "Temperament (Calm)", val: 78, color: "#d97706" },
+    ]
   }
 ];
 
 // ─── State ────────────────────────────────
-let activeFilter  = 'all';
+let activeFilter = 'all';
 let uploadedCount = 0;
 const uploadedFiles = { front: false, back: false, left: false, right: false };
 let cocoModel = null;
+let breedModel = null;
+let breedModelError = null;
+let breedMetadata = { inputSize: 224, breeds: BREEDS.map(b => b.name) };
 
 // ─── AI Load ──────────────────────────────
 async function loadAI() {
+  const btn = document.getElementById("analyse-btn");
   try {
-    document.getElementById("analyse-btn").innerHTML = `
-      <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-      </svg>
-      Loading AI…`;
+    btn.textContent = "Loading AI…";
     cocoModel = await cocoSsd.load();
-    document.getElementById("analyse-btn").innerHTML = `
-      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      Identify Breed`;
+    try {
+      breedModel = await tf.loadLayersModel("./model/model.json");
+      const metaRes = await fetch("./model/metadata.json");
+      if (metaRes.ok) breedMetadata = await metaRes.json();
+      console.log("MooID TF.js breed model loaded.");
+    } catch (modelErr) {
+      breedModelError = modelErr && modelErr.message ? modelErr.message : String(modelErr);
+      console.error("Local TF.js breed model load failed:", modelErr);
+    }
+    btn.textContent = "Identify Breed";
   } catch (err) {
     console.error("CoCo-SSD load failed:", err);
-    document.getElementById("analyse-btn").textContent = "AI Load Failed";
+    btn.textContent = "AI Load Failed";
   }
 }
 loadAI();
@@ -672,11 +743,21 @@ function setFilter(f) {
 }
 
 function renderBreedPanel(f) {
-  const pool = f === 'indian' ? BREEDS.filter(b => b.isIndian) : BREEDS;
-  document.getElementById('panel-title').textContent = f === 'indian' ? 'Indian Breeds' : 'All Breeds';
+  const pool =
+    f === 'cattle'
+      ? BREEDS.filter(b => !b.type.includes('Buffalo'))
+      : f === 'buffalo'
+        ? BREEDS.filter(b => b.type.includes('Buffalo'))
+        : BREEDS;
+  const labels = {
+    all: 'All Indian Breeds',
+    cattle: 'Indian Cattle Breeds',
+    buffalo: 'Indian Buffalo Breeds',
+  };
+  document.getElementById('panel-title').textContent = labels[f] || 'Indian Breeds';
   document.getElementById('panel-count').textContent = pool.length + ' breeds';
   document.getElementById('breed-chips').innerHTML = pool.map(b =>
-    `<span class="breed-chip">${b.name}${b.isIndian ? '<span style="font-size:0.65em;"> 🇮🇳</span>' : ''}</span>`
+    `<span class="breed-chip">${b.name} 🇮🇳</span>`
   ).join('');
 }
 renderBreedPanel('all');
@@ -688,14 +769,16 @@ function handleUpload(input, cardId, prevId) {
   const file = input.files[0];
   if (!file) return;
 
-  const allowedTypes = ["image/jpeg","image/jpg","image/png","image/webp"];
+  const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
   if (!allowedTypes.includes(file.type)) {
     alert("Please upload only JPG, PNG, or WEBP images.");
-    input.value = ""; return;
+    input.value = "";
+    return;
   }
   if (file.size > 10 * 1024 * 1024) {
     alert("Image must be smaller than 10 MB.");
-    input.value = ""; return;
+    input.value = "";
+    return;
   }
 
   const reader = new FileReader();
@@ -704,18 +787,19 @@ function handleUpload(input, cardId, prevId) {
     img.onload = async () => {
       if (img.width < 800 || img.height < 600) {
         alert("Image resolution too low.\nMinimum: 800 × 600 pixels.");
-        input.value = ""; return;
+        input.value = "";
+        return;
       }
 
       const detected = (await detectAnimal(img)).find(a => a.score > 0.60);
       if (!detected) {
         alert("Cattle not detected. Ensure a cow, bull, or buffalo is clearly visible.");
-        input.value = ""; return;
+        input.value = "";
+        return;
       }
 
       const card = document.getElementById(cardId);
-      const prev = document.getElementById(prevId);
-      prev.src = e.target.result;
+      document.getElementById(prevId).src = e.target.result;
       card.classList.add("uploaded");
 
       const old = card.querySelector(".ai-badge");
@@ -725,8 +809,11 @@ function handleUpload(input, cardId, prevId) {
       badge.textContent = "✓ cattle verified";
       card.appendChild(badge);
 
-      const key = cardId.replace("card-","");
-      if (!uploadedFiles[key]) { uploadedFiles[key] = true; uploadedCount++; }
+      const key = cardId.replace("card-", "");
+      if (!uploadedFiles[key]) {
+        uploadedFiles[key] = true;
+        uploadedCount++;
+      }
       updateAnalyseBtn();
     };
     img.onerror = () => { alert("Invalid or corrupted image."); input.value = ""; };
@@ -739,17 +826,20 @@ async function detectAnimal(image) {
   if (!cocoModel) return [];
   try {
     const preds = await cocoModel.detect(image);
-    return preds.filter(p => ['cow','sheep','horse','elephant'].includes(p.class));
-  } catch(e) { console.error(e); return []; }
+    return preds.filter(p => ['cow', 'sheep', 'horse', 'elephant'].includes(p.class));
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
 }
 
 function updateAnalyseBtn() {
   const btn = document.getElementById('analyse-btn');
   btn.disabled = uploadedCount < 4;
   if (uploadedCount > 0 && uploadedCount < 4) {
-    btn.textContent = `${4 - uploadedCount} more photo${4-uploadedCount > 1?'s':''} needed`;
+    btn.textContent = `${4 - uploadedCount} more photo${4 - uploadedCount > 1 ? 's' : ''} needed`;
   } else if (uploadedCount === 4) {
-    btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Identify Breed`;
+    btn.textContent = 'Identify Breed';
   }
 }
 
@@ -758,16 +848,51 @@ function setStep(n) {
   for (let i = 1; i <= 3; i++) {
     const circle = document.getElementById('s' + i);
     if (!circle) continue;
-    const label  = circle.parentElement.querySelector('.step-label');
-    circle.classList.remove('active','done');
+    const label = circle.parentElement.querySelector('.step-label');
+    circle.classList.remove('active', 'done');
     if (label) label.classList.remove('active');
-    if (i < n)       circle.classList.add('done');
-    else if (i === n) { circle.classList.add('active'); if (label) label.classList.add('active'); }
+    if (i < n) circle.classList.add('done');
+    else if (i === n) {
+      circle.classList.add('active');
+      if (label) label.classList.add('active');
+    }
   }
   for (let i = 1; i <= 2; i++) {
     const el = document.getElementById('line' + i);
     if (el) el.classList.toggle('done', i < n);
   }
+}
+
+// ─── In-Browser TF.js Prediction ──────────
+async function predictWithLocalModel() {
+  const size = breedMetadata.inputSize || 224;
+  const classNames = breedMetadata.breeds || BREEDS.map(b => b.name);
+  const views = ['front', 'back', 'left', 'right'].map(k => document.getElementById('prev-' + k));
+  const avgProbs = new Float32Array(classNames.length);
+
+  for (const imgEl of views) {
+    const probs = tf.tidy(() => {
+      const tensor = tf.browser.fromPixels(imgEl)
+        .resizeBilinear([size, size])
+        .toFloat()
+        .div(127.5)
+        .sub(1.0)
+        .expandDims(0);
+      return breedModel.predict(tensor).dataSync();
+    });
+    for (let i = 0; i < classNames.length; i++) {
+      avgProbs[i] += probs[i] / views.length;
+    }
+  }
+
+  let bestIdx = 0;
+  for (let i = 1; i < avgProbs.length; i++) {
+    if (avgProbs[i] > avgProbs[bestIdx]) bestIdx = i;
+  }
+  return {
+    breedName: classNames[bestIdx],
+    confidence: `${Math.round(avgProbs[bestIdx] * 100)}%`
+  };
 }
 
 // ─── Analysis ─────────────────────────────
@@ -778,22 +903,35 @@ async function startAnalysis() {
   document.getElementById('loading-section').scrollIntoView({ behavior: 'smooth' });
 
   try {
-    const [frontSrc, backSrc, leftSrc, rightSrc] = ['front','back','left','right']
-      .map(k => document.getElementById('prev-' + k).src);
+    let result;
+    if (breedModel) {
+      result = await predictWithLocalModel();
+    } else {
+      const [frontSrc, backSrc, leftSrc, rightSrc] = ['front', 'back', 'left', 'right']
+        .map(k => document.getElementById('prev-' + k).src);
 
-    const apiHost = window.location.port === '5500' ? 'http://localhost:3000' : '';
-    const response = await fetch(`${apiHost}/api/identify`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ images: [frontSrc, backSrc, leftSrc, rightSrc] })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Identification failed.");
+      const apiHost = window.location.port === '5500' ? 'http://localhost:3000' : '';
+      const response = await fetch(`${apiHost}/api/identify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ images: [frontSrc, backSrc, leftSrc, rightSrc] })
+      }).catch(() => null);
+
+      if (!response) {
+        const detail = breedModelError ? ` (${breedModelError})` : "";
+        throw new Error(`Trained TensorFlow.js model could not be loaded from ./model/model.json${detail}`);
+      }
+      result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Identification failed.");
+    }
 
     const match = BREEDS.find(b => b.name.toLowerCase() === result.breedName.toLowerCase());
-    if (match) { match.confidence = result.confidence; showResult(match); }
-    else throw new Error(`Breed '${result.breedName}' detected but not in database.`);
-
+    if (match) {
+      match.confidence = result.confidence;
+      showResult(match);
+    } else {
+      throw new Error(`Breed '${result.breedName}' detected but not in database.`);
+    }
   } catch (err) {
     console.error(err);
     alert("❌ Error:\n\n" + err.message);
@@ -812,18 +950,17 @@ function showResult(breed) {
 
   document.getElementById('res-name').textContent = breed.name;
   document.getElementById('res-confidence').textContent = `AI Confidence: ${breed.confidence}`;
-  const ib = document.getElementById('res-indian-badge');
-  ib.style.display = breed.isIndian ? 'inline-block' : 'none';
+  document.getElementById('res-indian-badge').style.display = breed.isIndian ? 'inline-block' : 'none';
   document.getElementById('res-description').textContent = breed.description;
   document.getElementById('res-funfact').textContent = breed.funfact;
 
   const infoData = [
-    { label:'Origin',          value: breed.origin },
-    { label:'Breed Type',      value: breed.type },
-    { label:'Milk Production', value: breed.milk,      sub: 'per day on average' },
-    { label:'Lifespan',        value: breed.lifespan },
-    { label:'Average Weight',  value: breed.weight },
-    { label:'Mainly Found In', value: breed.region },
+    { label: 'Origin',          value: breed.origin },
+    { label: 'Breed Type',      value: breed.type },
+    { label: 'Milk Production', value: breed.milk, sub: 'per day on average' },
+    { label: 'Lifespan',        value: breed.lifespan },
+    { label: 'Average Weight',  value: breed.weight },
+    { label: 'Mainly Found In', value: breed.region },
   ];
   document.getElementById('info-grid').innerHTML = infoData.map(d => `
     <div class="info-card">
@@ -848,7 +985,7 @@ function showResult(breed) {
 function resetApp() {
   uploadedCount = 0;
   Object.keys(uploadedFiles).forEach(k => uploadedFiles[k] = false);
-  ['front','back','left','right'].forEach(k => {
+  ['front', 'back', 'left', 'right'].forEach(k => {
     const card = document.getElementById('card-' + k);
     card.classList.remove('uploaded');
     document.getElementById('prev-' + k).src = '';
@@ -859,7 +996,7 @@ function resetApp() {
   document.getElementById('result-section').style.display = 'none';
   document.getElementById('upload-section').style.display = 'block';
   document.getElementById('analyse-btn').disabled = true;
-  document.getElementById('analyse-btn').innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Identify Breed`;
+  document.getElementById('analyse-btn').textContent = 'Identify Breed';
   setStep(1);
   document.getElementById('upload-section').scrollIntoView({ behavior: 'smooth' });
 }

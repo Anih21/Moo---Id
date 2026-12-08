@@ -14,6 +14,11 @@ backend/node_modules/
 
 # ─── Generated / build files ─────────────────
 backend/reference_images/
+training/dataset/
+training/quarantine/
+training/dataset.zip
+training/*.h5
+training/*.keras
 
 # ─── OS junk ─────────────────────────────────
 .DS_Store
