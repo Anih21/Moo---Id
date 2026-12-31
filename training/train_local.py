@@ -44,7 +44,7 @@ import tensorflow as tf
 import tf_keras
 import tensorflowjs as tfjs
 from PIL import Image
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, confusion_matrix, f1_score, accuracy_score
 
 IMG_SIZE = 224
 BAD_IMAGENET_LABELS = {
@@ -194,6 +194,13 @@ def main() -> None:
     x_train, y_train, x_val, y_val = load_arrays(dataset_dir, study, val_fraction=0.2, seed=42)
     print(f"Dataset split -> Train: {len(x_train)} images, Val: {len(x_val)} images across {num_classes} breeds")
 
+    # Tempered inverse-sqrt class weights prevent smaller breeds (e.g. Khillari) being biased toward larger ones (e.g. Kankrej)
+    counts = np.bincount(y_train, minlength=num_classes)
+    max_cnt = float(max(1, counts.max()))
+    class_weight = {i: float(min(2.5, np.sqrt(max_cnt / max(1, counts[i])))) for i in range(num_classes)}
+    if "Khillari" in breed_names and "Kankrej" in breed_names:
+        print(f"Class weights -> Khillari={class_weight[breed_names.index('Khillari')]:.2f}, Kankrej={class_weight[breed_names.index('Kankrej')]:.2f}")
+
     # Build clean tf_keras (Keras 2) MobileNetV2 model for native TF.js export
     base_model = tf_keras.applications.MobileNetV2(
         input_shape=(IMG_SIZE, IMG_SIZE, 3), include_top=False, weights="imagenet"
@@ -246,6 +253,7 @@ def main() -> None:
         validation_data=(f_val, y_val),
         batch_size=64,
         epochs=args.epochs_head,
+        class_weight=class_weight,
         callbacks=[tf_keras.callbacks.EarlyStopping(patience=4, restore_best_weights=True)],
         verbose=2,
     )
@@ -283,6 +291,7 @@ def main() -> None:
                 validation_data=(x_val, y_val),
                 batch_size=32,
                 epochs=1,
+                class_weight=class_weight,
                 verbose=2,
             )
             _, cur_acc = model.evaluate(x_val, y_val, batch_size=32, verbose=0)
@@ -293,11 +302,42 @@ def main() -> None:
 
         model.set_weights(best_weights)
 
-    val_loss, val_acc = model.evaluate(x_val, y_val, batch_size=32, verbose=0)
-    print(f"\nFinal Validation Accuracy: {val_acc * 100:.2f}%")
-
-    preds = model.predict(x_val, batch_size=32, verbose=0)
+    # 2x TTA evaluation (original + horizontal flip) + scalar temperature calibration
+    p_orig = model.predict(x_val, batch_size=32, verbose=0)
+    p_flip = model.predict(x_val[:, :, ::-1, :], batch_size=32, verbose=0)
+    preds = 0.5 * (p_orig + p_flip)
     y_pred = np.argmax(preds, axis=1)
+    val_acc = float(accuracy_score(y_val, y_pred))
+    val_top3 = float(np.mean([y_val[i] in np.argsort(preds[i])[-3:] for i in range(len(y_val))]))
+    macro_f1 = float(f1_score(y_val, y_pred, average="macro", zero_division=0))
+
+    eps = 1e-7
+    log_p = np.log(np.clip(preds, eps, 1.0))
+
+    def _nll(temp: float) -> float:
+        z = log_p / temp
+        z -= z.max(axis=1, keepdims=True)
+        sm = np.exp(z)
+        sm /= sm.sum(axis=1, keepdims=True)
+        return float(-np.mean(np.log(np.clip(sm[np.arange(len(y_val)), y_val], eps, 1.0))))
+
+    best_temp = float(min(np.linspace(0.5, 3.0, 51), key=_nll))
+
+    cm = confusion_matrix(y_val, y_pred, labels=list(range(num_classes)))
+    confused_pairs = sorted(
+        [(int(cm[i, j]), breed_names[i], breed_names[j]) for i in range(num_classes) for j in range(num_classes) if i != j and cm[i, j] > 0],
+        reverse=True,
+    )
+    kk_errors = 0
+    if "Khillari" in breed_names and "Kankrej" in breed_names:
+        kk_errors = int(cm[breed_names.index("Khillari"), breed_names.index("Kankrej")])
+
+    print(f"\nFinal Validation (2x TTA) -> Top-1: {val_acc * 100:.2f}% | Top-3: {val_top3 * 100:.2f}% | Macro-F1: {macro_f1:.4f} | Temp: {best_temp:.2f}")
+    print(f"Khillari -> Kankrej errors: {kk_errors}")
+    if confused_pairs:
+        print("Top confused pairs:")
+        for cnt, t_name, p_name in confused_pairs[:8]:
+            print(f"  {cnt:2d}x  {t_name} -> {p_name}")
     print("\nClassification Report:")
     print(classification_report(y_val, y_pred, labels=list(range(num_classes)), target_names=breed_names, zero_division=0))
 
@@ -333,9 +373,15 @@ def main() -> None:
     metadata = {
         "inputSize": IMG_SIZE,
         "breeds": breed_names,
-        "valAccuracy": round(float(val_acc) * 100, 2),
+        "valAccuracy": round(val_acc * 100, 2),
+        "valTop3Accuracy": round(val_top3 * 100, 2),
+        "macroF1": round(macro_f1, 4),
+        "temperature": round(best_temp, 3),
+        "tta": True,
         "trainImages": int(len(x_train)),
         "valImages": int(len(x_val)),
+        "khillariToKankrejErrors": kk_errors,
+        "topConfusedPairs": [{"count": c, "true": t, "pred": p} for c, t, p in confused_pairs[:10]],
     }
     (export_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Exported TensorFlow.js model to {export_dir}: {[p.name for p in export_dir.iterdir()]}")

@@ -103,40 +103,44 @@
     </div>
 
     <div class="tip-box">
-      <strong>Best results tip:</strong> Full-body shots in bright natural daylight. Hold the camera level with the animal. Minimum 800 × 600 px per image.
+      <strong>Best results tip:</strong> Any image size or format is accepted — just make sure the animal is clear, well-lit, in focus, and fully visible (showing horns, ears, hump, and body clearly). Click any box to choose <strong>Upload Image</strong> or <strong>Live Camera</strong>.
     </div>
 
     <div class="upload-grid">
-      <div class="upload-card" id="card-front" onclick="triggerUpload('input-front')">
-        <input type="file" id="input-front" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-front','prev-front')">
+      <div class="upload-card" id="card-front" role="button" tabindex="0" onclick="openSourceChooser('front')" onkeydown="if(event.key==='Enter'||event.key===' ')openSourceChooser('front')">
+        <input type="file" id="input-front" accept="image/*" onchange="handleUpload(this,'card-front','prev-front')">
         <img class="upload-preview" id="prev-front" src="" alt="Front view">
+        <div class="upload-replace-hint">Change</div>
         <div class="upload-check">✓</div>
         <div class="upload-icon">📷</div>
         <div class="upload-label">Front View</div>
-        <div class="upload-hint">Face &amp; Head</div>
+        <div class="upload-hint">Face, Horns &amp; Ears</div>
       </div>
 
-      <div class="upload-card" id="card-back" onclick="triggerUpload('input-back')">
-        <input type="file" id="input-back" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-back','prev-back')">
+      <div class="upload-card" id="card-back" role="button" tabindex="0" onclick="openSourceChooser('back')" onkeydown="if(event.key==='Enter'||event.key===' ')openSourceChooser('back')">
+        <input type="file" id="input-back" accept="image/*" onchange="handleUpload(this,'card-back','prev-back')">
         <img class="upload-preview" id="prev-back" src="" alt="Back view">
+        <div class="upload-replace-hint">Change</div>
         <div class="upload-check">✓</div>
         <div class="upload-icon">📷</div>
         <div class="upload-label">Back View</div>
         <div class="upload-hint">Rear &amp; Tail</div>
       </div>
 
-      <div class="upload-card" id="card-left" onclick="triggerUpload('input-left')">
-        <input type="file" id="input-left" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-left','prev-left')">
+      <div class="upload-card" id="card-left" role="button" tabindex="0" onclick="openSourceChooser('left')" onkeydown="if(event.key==='Enter'||event.key===' ')openSourceChooser('left')">
+        <input type="file" id="input-left" accept="image/*" onchange="handleUpload(this,'card-left','prev-left')">
         <img class="upload-preview" id="prev-left" src="" alt="Left view">
+        <div class="upload-replace-hint">Change</div>
         <div class="upload-check">✓</div>
         <div class="upload-icon">📷</div>
         <div class="upload-label">Left Profile</div>
         <div class="upload-hint">Full Body Left</div>
       </div>
 
-      <div class="upload-card" id="card-right" onclick="triggerUpload('input-right')">
-        <input type="file" id="input-right" accept="image/*" capture="environment" onclick="this.value='';" onchange="handleUpload(this,'card-right','prev-right')">
+      <div class="upload-card" id="card-right" role="button" tabindex="0" onclick="openSourceChooser('right')" onkeydown="if(event.key==='Enter'||event.key===' ')openSourceChooser('right')">
+        <input type="file" id="input-right" accept="image/*" onchange="handleUpload(this,'card-right','prev-right')">
         <img class="upload-preview" id="prev-right" src="" alt="Right view">
+        <div class="upload-replace-hint">Change</div>
         <div class="upload-check">✓</div>
         <div class="upload-icon">📷</div>
         <div class="upload-label">Right Profile</div>
@@ -165,6 +169,13 @@
           <span class="result-confidence" id="res-confidence">Confidence</span>
           <span class="result-badge indian" id="res-indian-badge" style="display:none;">🇮🇳 Indian Breed</span>
         </div>
+      </div>
+
+      <div class="uncertainty-banner" id="res-uncertainty"></div>
+
+      <div class="candidates-box" id="res-candidates" style="display:none;">
+        <div class="candidates-title">Top Breed Matches</div>
+        <div id="res-candidates-list"></div>
       </div>
 
       <div class="info-grid" id="info-grid"></div>
@@ -209,8 +220,8 @@
       </div>
       <div class="how-item">
         <div class="how-num">03</div>
-        <div class="how-title">Cloud AI Reads It</div>
-        <div class="how-desc">Gemini processes images against biological taxonomy, zoological breed markers, and morphological traits.</div>
+        <div class="how-title">Multi-View Breed AI</div>
+        <div class="how-desc">A trained TensorFlow.js vision model compares all four angles (with flip augmentation) and highlights close look-alike breeds.</div>
       </div>
       <div class="how-item">
         <div class="how-num">04</div>
@@ -224,8 +235,70 @@
 </div>
 
 <footer>
-  <strong>MooID</strong> &nbsp;·&nbsp; Know Your Herd &nbsp;·&nbsp; Powered by <a href="#">Gemini API</a>
+  <strong>MooID</strong> &nbsp;·&nbsp; Know Your Herd &nbsp;·&nbsp; In-browser TensorFlow.js Classification
 </footer>
+
+<!-- ─── SOURCE CHOOSER MODAL ───────────────── -->
+<div class="mooid-modal-backdrop" id="source-modal" onclick="if(event.target===this)closeSourceChooser()">
+  <div class="mooid-modal" role="dialog" aria-modal="true" aria-labelledby="source-modal-title">
+    <div class="mooid-modal-header">
+      <div>
+        <div class="mooid-modal-title" id="source-modal-title">Add Photo</div>
+        <div class="mooid-modal-sub" id="source-modal-sub">Choose how you want to add this angle.</div>
+      </div>
+      <button type="button" class="mooid-modal-close" aria-label="Close" onclick="closeSourceChooser()">✕</button>
+    </div>
+    <div class="source-actions">
+      <button type="button" class="source-btn" onclick="chooseUploadFromDevice()">
+        <span class="source-btn-icon">📁</span>
+        <span>
+          <span class="source-btn-title">Upload Image from Device</span>
+          <span class="source-btn-desc">Pick a photo from your gallery or folder (any size accepted).</span>
+        </span>
+      </button>
+      <button type="button" class="source-btn" onclick="chooseLiveCamera()">
+        <span class="source-btn-icon">📸</span>
+        <span>
+          <span class="source-btn-title">Capture Live with Camera</span>
+          <span class="source-btn-desc">Open your camera now and take a clear live photo.</span>
+        </span>
+      </button>
+      <button type="button" class="source-btn danger" id="source-remove-btn" style="display:none;" onclick="removeSelectedPhoto()">
+        <span class="source-btn-icon">🗑️</span>
+        <span>
+          <span class="source-btn-title">Remove Current Photo</span>
+          <span class="source-btn-desc">Clear this angle and leave it empty.</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── LIVE CAMERA MODAL ──────────────────── -->
+<div class="mooid-modal-backdrop" id="camera-modal" onclick="if(event.target===this)closeCameraModal()">
+  <div class="mooid-modal camera-modal" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title">
+    <div class="mooid-modal-header">
+      <div>
+        <div class="mooid-modal-title" id="camera-modal-title">Live Camera</div>
+        <div class="mooid-modal-sub" id="camera-modal-sub">Center the animal clearly in good lighting.</div>
+      </div>
+      <button type="button" class="mooid-modal-close" aria-label="Close camera" onclick="closeCameraModal()">✕</button>
+    </div>
+    <div class="camera-error-box" id="camera-error-box"></div>
+    <div class="camera-stage">
+      <div class="camera-status" id="camera-status">Starting camera…</div>
+      <video id="camera-video" autoplay playsinline muted style="display:none;"></video>
+      <img id="camera-preview" alt="Captured photo preview" style="display:none;">
+    </div>
+    <div class="camera-controls">
+      <button type="button" class="cam-btn" id="cam-switch-btn" onclick="switchCamera()" style="display:none;">🔄 Switch Camera</button>
+      <button type="button" class="cam-btn primary" id="cam-capture-btn" onclick="captureCameraFrame()" disabled>📸 Capture Photo</button>
+      <button type="button" class="cam-btn" id="cam-retake-btn" onclick="retakeCameraFrame()" style="display:none;">↩ Retake</button>
+      <button type="button" class="cam-btn primary" id="cam-use-btn" onclick="useCapturedPhoto()" style="display:none;">✓ Use This Photo</button>
+      <button type="button" class="cam-btn" id="cam-fallback-upload-btn" onclick="fallbackToDeviceUpload()" style="display:none;">📁 Upload Instead</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
@@ -729,7 +802,8 @@ async function loadAI() {
     btn.textContent = "Identify Breed";
   } catch (err) {
     console.error("CoCo-SSD load failed:", err);
-    btn.textContent = "AI Load Failed";
+    cocoLoadFailed = true;
+    btn.textContent = "Identify Breed";
   }
 }
 loadAI();
@@ -762,62 +836,385 @@ function renderBreedPanel(f) {
 }
 renderBreedPanel('all');
 
-// ─── Upload Logic ─────────────────────────
-function triggerUpload(id) { document.getElementById(id).click(); }
+// ─── Source Chooser, Live Camera & Clarity Validation ────────
+const VIEW_META = {
+  front: { title: 'Front View', hint: 'Face, horns, forehead groove & ears' },
+  back:  { title: 'Back View',  hint: 'Rear, pelvis height & tail' },
+  left:  { title: 'Left Profile',  hint: 'Full body side view (left)' },
+  right: { title: 'Right Profile', hint: 'Full body side view (right)' },
+};
+
+// Look-alike visual guide shown when confidence is low or close between hard pairs
+const CONFUSION_GUIDES = {
+  'Khillari|Kankrej': 'Khillari vs Kankrej: Khillari has long, pointed bow-shaped horns, SMALL pointed sideways ears, a long narrow forehead with a sharp central groove, and a compact lean body. Kankrej has massive thick LYRE-shaped horns, LARGE drooping ears, a broad dished forehead, and a much heavier deep-chested frame.',
+  'Kankrej|Khillari': 'Khillari vs Kankrej: Khillari has long, pointed bow-shaped horns, SMALL pointed sideways ears, a long narrow forehead with a sharp central groove, and a compact lean body. Kankrej has massive thick LYRE-shaped horns, LARGE drooping ears, a broad dished forehead, and a much heavier deep-chested frame.',
+  'Khillari|Hallikar': 'Khillari vs Hallikar: Khillari has bow-shaped horns curving backward then sharply upward and a sharp central forehead groove; Hallikar horns rise straight vertically close together before bending backward.',
+  'Hallikar|Khillari': 'Khillari vs Hallikar: Khillari has bow-shaped horns curving backward then sharply upward and a sharp central forehead groove; Hallikar horns rise straight vertically close together before bending backward.',
+  'Hallikar|Amritmahal': 'Hallikar vs Amritmahal: Amritmahal has a darker steel-grey coat and longer forehead sloping toward sharply pointed upright horns; Hallikar is lighter grey with a compact muscular frame.',
+  'Amritmahal|Hallikar': 'Hallikar vs Amritmahal: Amritmahal has a darker steel-grey coat and longer forehead sloping toward sharply pointed upright horns; Hallikar is lighter grey with a compact muscular frame.',
+  'Murrah Buffalo|Mehsana Buffalo': 'Murrah vs Mehsana: Murrah horns are tightly coiled spirals; Mehsana horns are slightly less tightly coiled and the face is slightly longer.',
+  'Mehsana Buffalo|Murrah Buffalo': 'Murrah vs Mehsana: Murrah horns are tightly coiled spirals; Mehsana horns are slightly less tightly coiled and the face is slightly longer.',
+};
+
+let activeSlotKey = null;
+let activeStream = null;
+let cameraFacingMode = 'environment';
+let capturedDataUrl = null;
+let cocoLoadFailed = false;
+
+function openSourceChooser(slotKey) {
+  activeSlotKey = slotKey;
+  const meta = VIEW_META[slotKey] || { title: 'Add Photo', hint: '' };
+  document.getElementById('source-modal-title').textContent = meta.title;
+  document.getElementById('source-modal-sub').textContent = `${meta.hint} — choose Upload or Live Camera.`;
+  document.getElementById('source-remove-btn').style.display = uploadedFiles[slotKey] ? 'flex' : 'none';
+  document.getElementById('source-modal').classList.add('open');
+}
+
+function closeSourceChooser() {
+  document.getElementById('source-modal').classList.remove('open');
+}
+
+function chooseUploadFromDevice() {
+  const key = activeSlotKey;
+  closeSourceChooser();
+  if (!key) return;
+  const input = document.getElementById('input-' + key);
+  input.value = '';
+  input.click();
+}
+
+function removeSelectedPhoto() {
+  const key = activeSlotKey;
+  closeSourceChooser();
+  if (!key) return;
+  const card = document.getElementById('card-' + key);
+  card.classList.remove('uploaded');
+  document.getElementById('prev-' + key).src = '';
+  document.getElementById('input-' + key).value = '';
+  const badge = card.querySelector('.ai-badge');
+  if (badge) badge.remove();
+  if (uploadedFiles[key]) {
+    uploadedFiles[key] = false;
+    uploadedCount = Math.max(0, uploadedCount - 1);
+  }
+  updateAnalyseBtn();
+}
+
+function stopCameraStream() {
+  if (activeStream) {
+    activeStream.getTracks().forEach(t => t.stop());
+    activeStream = null;
+  }
+  const video = document.getElementById('camera-video');
+  video.srcObject = null;
+}
+
+async function startCameraStream() {
+  stopCameraStream();
+  const video = document.getElementById('camera-video');
+  const preview = document.getElementById('camera-preview');
+  const status = document.getElementById('camera-status');
+  const errBox = document.getElementById('camera-error-box');
+  const captureBtn = document.getElementById('cam-capture-btn');
+  const switchBtn = document.getElementById('cam-switch-btn');
+  const retakeBtn = document.getElementById('cam-retake-btn');
+  const useBtn = document.getElementById('cam-use-btn');
+  const fallbackBtn = document.getElementById('cam-fallback-upload-btn');
+
+  capturedDataUrl = null;
+  video.style.display = 'none';
+  preview.style.display = 'none';
+  retakeBtn.style.display = 'none';
+  useBtn.style.display = 'none';
+  errBox.style.display = 'none';
+  fallbackBtn.style.display = 'none';
+  captureBtn.disabled = true;
+  captureBtn.style.display = 'inline-block';
+  status.style.display = 'block';
+  status.textContent = 'Requesting camera permission…';
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    status.textContent = 'Live camera is not supported on this browser or insecure connection.';
+    errBox.textContent = 'Live camera requires HTTPS (or localhost) and a modern browser. You can upload an image from your device instead.';
+    errBox.style.display = 'block';
+    fallbackBtn.style.display = 'inline-block';
+    return;
+  }
+
+  try {
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: cameraFacingMode },
+          width: { ideal: 1280 },
+          height: { ideal: 960 }
+        },
+        audio: false
+      });
+    } catch (innerErr) {
+      if (innerErr.name === 'OverconstrainedError' || innerErr.name === 'NotFoundError') {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } else {
+        throw innerErr;
+      }
+    }
+
+    activeStream = stream;
+    video.srcObject = stream;
+    await video.play();
+    status.style.display = 'none';
+    video.style.display = 'block';
+    captureBtn.disabled = false;
+
+    const devices = await navigator.mediaDevices.enumerateDevices().catch(() => []);
+    const camCount = devices.filter(d => d.kind === 'videoinput').length;
+    switchBtn.style.display = camCount > 1 ? 'inline-block' : 'none';
+  } catch (err) {
+    console.error('Camera start failed:', err);
+    status.textContent = 'Camera unavailable.';
+    let msg = 'Could not open your camera.';
+    if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+      msg = 'Camera permission was denied. Allow camera access in your browser settings and try again, or upload a photo from your device.';
+    } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+      msg = 'No camera was detected on this device. Please upload an image instead.';
+    } else if (err.name === 'NotReadableError') {
+      msg = 'Your camera is already in use by another app. Close it and retry, or upload a photo.';
+    }
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+    fallbackBtn.style.display = 'inline-block';
+  }
+}
+
+function chooseLiveCamera() {
+  const key = activeSlotKey;
+  closeSourceChooser();
+  if (!key) return;
+  const meta = VIEW_META[key] || { title: 'Live Camera', hint: '' };
+  document.getElementById('camera-modal-title').textContent = `Live Camera — ${meta.title}`;
+  document.getElementById('camera-modal-sub').textContent = `Frame the ${meta.hint.toLowerCase()} clearly in good daylight.`;
+  document.getElementById('camera-modal').classList.add('open');
+  startCameraStream();
+}
+
+function closeCameraModal() {
+  stopCameraStream();
+  capturedDataUrl = null;
+  document.getElementById('camera-modal').classList.remove('open');
+}
+
+function switchCamera() {
+  cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+  startCameraStream();
+}
+
+function captureCameraFrame() {
+  const video = document.getElementById('camera-video');
+  if (!video.videoWidth || !video.videoHeight) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+  capturedDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+
+  const preview = document.getElementById('camera-preview');
+  preview.src = capturedDataUrl;
+  video.style.display = 'none';
+  preview.style.display = 'block';
+  document.getElementById('cam-capture-btn').style.display = 'none';
+  document.getElementById('cam-switch-btn').style.display = 'none';
+  document.getElementById('cam-retake-btn').style.display = 'inline-block';
+  document.getElementById('cam-use-btn').style.display = 'inline-block';
+}
+
+function retakeCameraFrame() {
+  capturedDataUrl = null;
+  document.getElementById('camera-preview').style.display = 'none';
+  document.getElementById('camera-video').style.display = 'block';
+  document.getElementById('cam-retake-btn').style.display = 'none';
+  document.getElementById('cam-use-btn').style.display = 'none';
+  document.getElementById('cam-capture-btn').style.display = 'inline-block';
+}
+
+async function useCapturedPhoto() {
+  const key = activeSlotKey;
+  const dataUrl = capturedDataUrl;
+  if (!key || !dataUrl) return;
+  closeCameraModal();
+  await validateAndAttachImage(dataUrl, 'card-' + key, 'prev-' + key, key);
+}
+
+function fallbackToDeviceUpload() {
+  const key = activeSlotKey;
+  closeCameraModal();
+  if (!key) return;
+  const input = document.getElementById('input-' + key);
+  input.value = '';
+  input.click();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeSourceChooser();
+    closeCameraModal();
+  }
+});
+
+// Normalize huge photos internally for smooth memory-safe rendering
+// (never rejects any file size or resolution!)
+function normalizeImageForApp(img, maxSide = 1600) {
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  if (Math.max(w, h) <= maxSide) return img.src;
+  const scale = maxSide / Math.max(w, h);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(w * scale));
+  canvas.height = Math.max(1, Math.round(h * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.92);
+}
+
+// Clarity & visibility check (sharpness via Variance of Laplacian + exposure + contrast)
+function assessImageClarity(img) {
+  const maxDim = 256;
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  const scale = Math.min(1, maxDim / Math.max(w, h, 1));
+  const cw = Math.max(16, Math.round(w * scale));
+  const ch = Math.max(16, Math.round(h * scale));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = cw;
+  canvas.height = ch;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, cw, ch);
+  const data = ctx.getImageData(0, 0, cw, ch).data;
+
+  const n = cw * ch;
+  const gray = new Float32Array(n);
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const p = i * 4;
+    const lum = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+    gray[i] = lum;
+    sum += lum;
+  }
+  const mean = sum / n;
+
+  let varSum = 0;
+  for (let i = 0; i < n; i++) {
+    const d = gray[i] - mean;
+    varSum += d * d;
+  }
+  const std = Math.sqrt(varSum / n);
+
+  let lapSum = 0;
+  let lapSqSum = 0;
+  let lapCount = 0;
+  for (let y = 1; y < ch - 1; y++) {
+    for (let x = 1; x < cw - 1; x++) {
+      const idx = y * cw + x;
+      const lap = -4 * gray[idx] + gray[idx - 1] + gray[idx + 1] + gray[idx - cw] + gray[idx + cw];
+      lapSum += lap;
+      lapSqSum += lap * lap;
+      lapCount++;
+    }
+  }
+  const lapMean = lapSum / Math.max(1, lapCount);
+  const lapVar = (lapSqSum / Math.max(1, lapCount)) - lapMean * lapMean;
+
+  if (mean < 28) {
+    return { ok: false, reason: 'Photo is too dark to see the animal clearly. Take it in brighter daylight.' };
+  }
+  if (mean > 238) {
+    return { ok: false, reason: 'Photo is overexposed / washed out. Avoid pointing directly into bright sunlight.' };
+  }
+  if (std < 14) {
+    return { ok: false, reason: 'Photo has almost no visible detail or contrast. Ensure the animal is unobstructed and clearly visible.' };
+  }
+  if (lapVar < 28) {
+    return { ok: false, reason: 'Photo is too blurry or out of focus. Hold the camera steady and retake clearly.' };
+  }
+  return { ok: true, soft: lapVar < 55, lapVar: Math.round(lapVar), mean: Math.round(mean) };
+}
+
+async function validateAndAttachImage(dataUrl, cardId, prevId, slotKey, inputEl) {
+  const img = new Image();
+  img.onload = async () => {
+    const clarity = assessImageClarity(img);
+    if (!clarity.ok) {
+      alert(`Image not clear enough:\n\n${clarity.reason}`);
+      if (inputEl) inputEl.value = '';
+      return;
+    }
+
+    let badgeText = clarity.soft ? '⚠ soft · accepted' : '✓ clear · verified';
+    let badgeWarn = clarity.soft;
+
+    if (cocoModel) {
+      const hits = await detectAnimal(img);
+      const detected = hits.find(a => a.score > 0.45);
+      if (!detected) {
+        alert('Cattle not clearly visible in this photo.\n\nPlease make sure a cow, bull, or buffalo is clearly framed and neatly visible.');
+        if (inputEl) inputEl.value = '';
+        return;
+      }
+    } else if (cocoLoadFailed) {
+      badgeText = clarity.soft ? '⚠ soft (offline)' : '✓ clear (offline)';
+      badgeWarn = clarity.soft;
+    }
+
+    const displaySrc = normalizeImageForApp(img, 1600);
+    const card = document.getElementById(cardId);
+    document.getElementById(prevId).src = displaySrc;
+    card.classList.add('uploaded');
+
+    const old = card.querySelector('.ai-badge');
+    if (old) old.remove();
+    const badge = document.createElement('div');
+    badge.className = 'ai-badge' + (badgeWarn ? ' warn' : '');
+    badge.textContent = badgeText;
+    card.appendChild(badge);
+
+    if (!uploadedFiles[slotKey]) {
+      uploadedFiles[slotKey] = true;
+      uploadedCount++;
+    }
+    updateAnalyseBtn();
+  };
+  img.onerror = () => {
+    alert('Could not read this file as a valid image. Please pick another clear photo.');
+    if (inputEl) inputEl.value = '';
+  };
+  img.src = dataUrl;
+}
 
 function handleUpload(input, cardId, prevId) {
-  const file = input.files[0];
+  const file = input.files && input.files[0];
   if (!file) return;
 
-  const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
-  if (!allowedTypes.includes(file.type)) {
-    alert("Please upload only JPG, PNG, or WEBP images.");
-    input.value = "";
-    return;
-  }
-  if (file.size > 10 * 1024 * 1024) {
-    alert("Image must be smaller than 10 MB.");
-    input.value = "";
+  // Accept ANY image size and ANY browser-decodable image format
+  const isImageMime = file.type && file.type.startsWith('image/');
+  const isImageExt = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(file.name || '');
+  if (!isImageMime && !isImageExt) {
+    alert('Please select a valid image file.');
+    input.value = '';
     return;
   }
 
+  const slotKey = cardId.replace('card-', '');
   const reader = new FileReader();
   reader.onload = e => {
-    const img = new Image();
-    img.onload = async () => {
-      if (img.width < 800 || img.height < 600) {
-        alert("Image resolution too low.\nMinimum: 800 × 600 pixels.");
-        input.value = "";
-        return;
-      }
-
-      const detected = (await detectAnimal(img)).find(a => a.score > 0.60);
-      if (!detected) {
-        alert("Cattle not detected. Ensure a cow, bull, or buffalo is clearly visible.");
-        input.value = "";
-        return;
-      }
-
-      const card = document.getElementById(cardId);
-      document.getElementById(prevId).src = e.target.result;
-      card.classList.add("uploaded");
-
-      const old = card.querySelector(".ai-badge");
-      if (old) old.remove();
-      const badge = document.createElement("div");
-      badge.className = "ai-badge";
-      badge.textContent = "✓ cattle verified";
-      card.appendChild(badge);
-
-      const key = cardId.replace("card-", "");
-      if (!uploadedFiles[key]) {
-        uploadedFiles[key] = true;
-        uploadedCount++;
-      }
-      updateAnalyseBtn();
-    };
-    img.onerror = () => { alert("Invalid or corrupted image."); input.value = ""; };
-    img.src = e.target.result;
+    validateAndAttachImage(e.target.result, cardId, prevId, slotKey, input);
+  };
+  reader.onerror = () => {
+    alert('Could not load the selected image.');
+    input.value = '';
   };
   reader.readAsDataURL(file);
 }
@@ -863,35 +1260,68 @@ function setStep(n) {
   }
 }
 
-// ─── In-Browser TF.js Prediction ──────────
+// ─── In-Browser TF.js Prediction (2x TTA + Top-3 + Calibration) ──────────
+function applyTemperature(probs, temp) {
+  if (!temp || Math.abs(temp - 1.0) < 0.01) return probs;
+  const eps = 1e-7;
+  const logits = new Float32Array(probs.length);
+  let maxL = -Infinity;
+  for (let i = 0; i < probs.length; i++) {
+    const v = Math.log(Math.max(probs[i], eps)) / temp;
+    logits[i] = v;
+    if (v > maxL) maxL = v;
+  }
+  const out = new Float32Array(probs.length);
+  let sum = 0;
+  for (let i = 0; i < probs.length; i++) {
+    const e = Math.exp(logits[i] - maxL);
+    out[i] = e;
+    sum += e;
+  }
+  for (let i = 0; i < probs.length; i++) out[i] /= sum;
+  return out;
+}
+
 async function predictWithLocalModel() {
   const size = breedMetadata.inputSize || 224;
   const classNames = breedMetadata.breeds || BREEDS.map(b => b.name);
+  const temperature = Number(breedMetadata.temperature) || 1.0;
   const views = ['front', 'back', 'left', 'right'].map(k => document.getElementById('prev-' + k));
   const avgProbs = new Float32Array(classNames.length);
 
   for (const imgEl of views) {
-    const probs = tf.tidy(() => {
-      const tensor = tf.browser.fromPixels(imgEl)
+    const pair = tf.tidy(() => {
+      const base = tf.browser.fromPixels(imgEl)
         .resizeBilinear([size, size])
         .toFloat()
         .div(127.5)
-        .sub(1.0)
-        .expandDims(0);
-      return breedModel.predict(tensor).dataSync();
+        .sub(1.0);
+      const orig = base.expandDims(0);
+      const flipped = tf.reverse(base, 1).expandDims(0);
+      const p1 = breedModel.predict(orig).dataSync();
+      const p2 = breedModel.predict(flipped).dataSync();
+      const avg = new Float32Array(classNames.length);
+      for (let i = 0; i < classNames.length; i++) avg[i] = 0.5 * (p1[i] + p2[i]);
+      return avg;
     });
+    const calibrated = applyTemperature(pair, temperature);
     for (let i = 0; i < classNames.length; i++) {
-      avgProbs[i] += probs[i] / views.length;
+      avgProbs[i] += calibrated[i] / views.length;
     }
   }
 
-  let bestIdx = 0;
-  for (let i = 1; i < avgProbs.length; i++) {
-    if (avgProbs[i] > avgProbs[bestIdx]) bestIdx = i;
-  }
+  const ranked = Array.from({ length: classNames.length }, (_, i) => ({
+    breedName: classNames[i],
+    prob: avgProbs[i],
+    pct: Math.round(avgProbs[i] * 100)
+  })).sort((a, b) => b.prob - a.prob);
+
   return {
-    breedName: classNames[bestIdx],
-    confidence: `${Math.round(avgProbs[bestIdx] * 100)}%`
+    breedName: ranked[0].breedName,
+    confidence: `${ranked[0].pct}%`,
+    confidenceNum: ranked[0].pct,
+    top3: ranked.slice(0, 3),
+    valAccuracy: breedMetadata.valAccuracy || null
   };
 }
 
@@ -927,8 +1357,13 @@ async function startAnalysis() {
 
     const match = BREEDS.find(b => b.name.toLowerCase() === result.breedName.toLowerCase());
     if (match) {
-      match.confidence = result.confidence;
-      showResult(match);
+      showResult({
+        ...match,
+        confidence: result.confidence,
+        confidenceNum: result.confidenceNum,
+        top3: result.top3 || [],
+        valAccuracy: result.valAccuracy || null
+      });
     } else {
       throw new Error(`Breed '${result.breedName}' detected but not in database.`);
     }
@@ -949,10 +1384,67 @@ function showResult(breed) {
   setStep(3);
 
   document.getElementById('res-name').textContent = breed.name;
-  document.getElementById('res-confidence').textContent = `AI Confidence: ${breed.confidence}`;
+  document.getElementById('res-confidence').textContent = `Model Confidence: ${breed.confidence}`;
   document.getElementById('res-indian-badge').style.display = breed.isIndian ? 'inline-block' : 'none';
   document.getElementById('res-description').textContent = breed.description;
   document.getElementById('res-funfact').textContent = breed.funfact;
+
+  // Render Top-3 candidate breeds
+  const candBox = document.getElementById('res-candidates');
+  const candList = document.getElementById('res-candidates-list');
+  if (Array.isArray(breed.top3) && breed.top3.length > 0) {
+    candBox.style.display = 'block';
+    candList.innerHTML = '';
+    breed.top3.forEach((c, idx) => {
+      const row = document.createElement('div');
+      row.className = 'candidate-row';
+      const label = document.createElement('span');
+      label.textContent = c.breedName;
+      if (idx === 0) label.style.fontWeight = '700';
+      const bar = document.createElement('div');
+      bar.className = 'candidate-bar';
+      const fill = document.createElement('div');
+      fill.className = 'candidate-fill' + (idx > 0 ? ' alt' : '');
+      fill.style.width = `${Math.max(2, c.pct)}%`;
+      bar.appendChild(fill);
+      const pct = document.createElement('span');
+      pct.style.textAlign = 'right';
+      pct.textContent = `${c.pct}%`;
+      row.append(label, bar, pct);
+      candList.appendChild(row);
+    });
+  } else {
+    candBox.style.display = 'none';
+  }
+
+  // Honest uncertainty & hard-pair differentiator advisory (e.g. Khillari vs Kankrej)
+  const warnBox = document.getElementById('res-uncertainty');
+  const top1 = breed.top3 && breed.top3[0];
+  const top2 = breed.top3 && breed.top3[1];
+  const pairKey = top1 && top2 ? `${top1.breedName}|${top2.breedName}` : '';
+  const lowConf = typeof breed.confidenceNum === 'number' && breed.confidenceNum < 65;
+  const closeCall = top1 && top2 && (top1.pct - top2.pct) < 18;
+  const guide = CONFUSION_GUIDES[pairKey];
+  if (guide || lowConf || closeCall) {
+    warnBox.style.display = 'block';
+    warnBox.innerHTML = '';
+    const title = document.createElement('strong');
+    title.textContent = lowConf || closeCall
+      ? 'Close match / uncertain prediction — please verify visually'
+      : 'Visually similar breed pair — quick check';
+    warnBox.appendChild(title);
+    const body = document.createElement('div');
+    if (guide) {
+      body.textContent = guide;
+    } else if (breed.valAccuracy && breed.valAccuracy < 75) {
+      body.textContent = `Current bundled model validation accuracy is ${breed.valAccuracy}% — visually similar breeds may be confused until retrained with the expanded dataset.`;
+    } else {
+      body.textContent = 'Check horn shape, ear size, forehead profile, and body frame against the top matches above.';
+    }
+    warnBox.appendChild(body);
+  } else {
+    warnBox.style.display = 'none';
+  }
 
   const infoData = [
     { label: 'Origin',          value: breed.origin },

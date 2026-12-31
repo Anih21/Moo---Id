@@ -62,7 +62,7 @@ BREEDS: List[Dict[str, object]] = [
     {"name": "Sahiwal", "species": "Cattle", "queries": ["Sahiwal cow India", "Sahiwal cattle Punjab", "Sahiwal bull"], "wiki": "Sahiwal_cattle"},
     {"name": "Murrah Buffalo", "species": "Buffalo", "queries": ["Murrah buffalo India", "Murrah water buffalo Haryana", "Murrah buffalo bull"], "wiki": "Murrah_buffalo"},
     {"name": "Tharparkar", "species": "Cattle", "queries": ["Tharparkar cow India", "Tharparkar cattle Rajasthan", "Tharparkar bull"], "wiki": "Tharparkar_cattle"},
-    {"name": "Kankrej", "species": "Cattle", "queries": ["Kankrej cattle Gujarat", "Kankrej cow India", "Kankrej bull"], "wiki": "Kankrej_cattle"},
+    {"name": "Kankrej", "species": "Cattle", "queries": ["Kankrej cattle Gujarat", "Kankrej cow lyre horns", "Kankrej bull India", "Guzerat cattle bull"], "wiki": "Kankrej_cattle"},
     {"name": "Ongole", "species": "Cattle", "queries": ["Ongole cattle India", "Ongole bull Andhra Pradesh", "Ongole cow"], "wiki": "Ongole_cattle"},
     {"name": "Hariana", "species": "Cattle", "queries": ["Hariana cow cattle India", "Hariana bull Haryana", "Hariana cattle"], "wiki": "Hariana_cattle"},
     {"name": "Rathi", "species": "Cattle", "queries": ["Rathi cow Rajasthan", "Rathi cattle India", "Rathi breed cow"], "wiki": "Rathi_cattle"},
@@ -72,7 +72,7 @@ BREEDS: List[Dict[str, object]] = [
     {"name": "Red Kandhari", "species": "Cattle", "queries": ["Red Kandhari cattle", "Red Kandhari cow Maharashtra", "Red Kandhari bull"], "wiki": "Red_Kandhari"},
     {"name": "Nimari", "species": "Cattle", "queries": ["Nimari cattle Madhya Pradesh", "Nimari cow India", "Nimari bull"], "wiki": "Nimari_cattle"},
     {"name": "Red Sindhi", "species": "Cattle", "queries": ["Red Sindhi cow India", "Red Sindhi cattle", "Red Sindhi bull"], "wiki": "Red_Sindhi"},
-    {"name": "Khillari", "species": "Cattle", "queries": ["Khillari cattle Maharashtra", "Khillari bull India", "Khillari cow"], "wiki": "Khillari_cattle"},
+    {"name": "Khillari", "species": "Cattle", "queries": ["Khillari cattle Maharashtra", "Khillari bull Satara Sangli", "Khillar cow Solapur Kolhapur", "Khillar bail Maharashtra", "Khillari breed horns ICAR"], "wiki": "Khillari_cattle"},
     {"name": "Kangayam", "species": "Cattle", "queries": ["Kangayam bull Tamil Nadu", "Kangayam cattle India", "Kangayam cow"], "wiki": "Kangayam_cattle"},
     {"name": "Amritmahal", "species": "Cattle", "queries": ["Amritmahal cattle Karnataka", "Amritmahal bull", "Amrit Mahal cow"], "wiki": "Amrit_Mahal"},
     {"name": "Vechur", "species": "Cattle", "queries": ["Vechur cow Kerala", "Vechur cattle India", "Vechur dwarf cow"], "wiki": "Vechur_cattle"},
@@ -100,6 +100,29 @@ BLOCKED_DOMAINS = (
     "freepik.com", "stock.adobe.com", "bigstockphoto.com", "canstockphoto.com",
     "pinterest.", "fbsbx.com", "ytimg.com"
 )
+
+# Negative keywords prevent cross-breed contamination on visually similar draught Zebu breeds
+NEGATIVE_KEYWORDS: Dict[str, tuple] = {
+    "Khillari": ("kankrej", "guzerat", "ongole", "nelore", "hallikar", "amritmahal", "kangayam", "gir", "sahiwal", "jersey", "holstein"),
+    "Kankrej": ("khillari", "khillar", "khilari", "hallikar", "amritmahal", "kangayam", "ongole", "gir", "sahiwal"),
+    "Hallikar": ("khillari", "khillar", "kankrej", "guzerat", "amritmahal", "kangayam", "ongole"),
+    "Amritmahal": ("khillari", "khillar", "kankrej", "hallikar", "kangayam", "ongole"),
+    "Kangayam": ("khillari", "khillar", "kankrej", "hallikar", "amritmahal", "ongole"),
+    "Ongole": ("khillari", "khillar", "kankrej", "guzerat", "hallikar", "amritmahal"),
+}
+
+
+def is_contaminated(breed_name: str, text: str) -> bool:
+    t = text.lower()
+    return any(neg in t for neg in NEGATIVE_KEYWORDS.get(breed_name, ()))
+
+
+def compute_laplacian_var(img: Image.Image) -> float:
+    """Quick scale-normalized sharpness check (rejects severely blurry training photos)."""
+    import numpy as np
+    g = np.asarray(img.convert("L").resize((256, 256), Image.Resampling.BILINEAR), dtype=np.float32)
+    lap = -4 * g[1:-1, 1:-1] + g[1:-1, :-2] + g[1:-1, 2:] + g[:-2, 1:-1] + g[2:, 1:-1]
+    return float(lap.var())
 
 
 def compute_dhash(img: Image.Image, hash_size: int = 8) -> int:
@@ -255,6 +278,8 @@ def validate_and_save(
         aspect = max(img.width / img.height, img.height / img.width)
         if aspect > 2.6:
             return None
+        if compute_laplacian_var(img) < 28.0:
+            return None
 
         dh = compute_dhash(img)
         if any(hamming_distance(dh, prev) <= 4 for prev in seen_dhashes):
@@ -300,7 +325,7 @@ def sanitize_folder(name: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Collect MooID Indian breed dataset and study notes.")
-    parser.add_argument("--limit", type=int, default=35, help="Max images to save per breed")
+    parser.add_argument("--limit", type=int, default=120, help="Max images to save per breed")
     parser.add_argument("--out", type=str, default="training", help="Output base directory")
     parser.add_argument("--gemini-verify", action="store_true", help="Verify images using GEMINI_API_KEY")
     parser.add_argument("--skip-images", action="store_true", help="Only update Wikipedia study data from existing images")
@@ -367,15 +392,19 @@ def main() -> None:
             queries = list(breed["queries"])  # type: ignore[arg-type]
 
             # Search Wikimedia Commons first (highest label accuracy), then Bing for volume
-            for q in queries[:2]:
-                for item in search_commons_images(q, limit=25):
+            for q in queries[:3]:
+                for item in search_commons_images(q, limit=35):
+                    if is_contaminated(name, f"{item.get('title', '')} {item.get('url', '')}"):
+                        continue
                     if item["url"] not in seen_urls:
                         seen_urls.add(item["url"])
                         candidates.append(item)
                 time.sleep(0.2)
 
             for q in queries:
-                for item in search_bing_images(q, count=45):
+                for item in search_bing_images(q, count=55):
+                    if is_contaminated(name, f"{item.get('title', '')} {item.get('url', '')}"):
+                        continue
                     if item["url"] not in seen_urls:
                         seen_urls.add(item["url"])
                         candidates.append(item)

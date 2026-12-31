@@ -355,12 +355,223 @@ main {
 .upload-card.uploaded { border-style: solid; border-color: var(--primary); background: var(--primary-light); }
 
 .upload-card input[type="file"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 2;
+  display: none;
 }
+
+.upload-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.upload-replace-hint {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 5px;
+  display: none;
+  z-index: 4;
+}
+
+.upload-card.uploaded .upload-replace-hint { display: block; }
+
+.ai-badge.warn {
+  background: rgba(180, 83, 9, 0.92);
+}
+
+/* ── Source Chooser & Live Camera Modals ── */
+.mooid-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+.mooid-modal-backdrop.open { display: flex; }
+
+.mooid-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 440px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  animation: modalIn 0.16s ease-out;
+}
+.mooid-modal.camera-modal { max-width: 640px; }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.mooid-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+.mooid-modal-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.mooid-modal-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+.mooid-modal-close {
+  border: none;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mooid-modal-close:hover { background: #e2e8f0; color: var(--text); }
+
+.source-actions {
+  display: grid;
+  gap: 10px;
+}
+.source-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.source-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.source-btn.danger:hover {
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+.source-btn-icon { font-size: 1.5rem; flex-shrink: 0; }
+.source-btn-title { font-weight: 700; font-size: 0.95rem; display: block; }
+.source-btn-desc { font-size: 0.78rem; color: var(--text-muted); display: block; }
+
+.camera-stage {
+  position: relative;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.camera-stage video,
+.camera-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0f172a;
+}
+.camera-status {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+.camera-error-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  display: none;
+}
+.camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.cam-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.cam-btn:hover:not(:disabled) { background: #e2e8f0; }
+.cam-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.cam-btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+.cam-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Top-3 Candidates & Uncertainty Advisory ── */
+.candidates-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 1.25rem;
+}
+.candidates-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.candidate-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.86rem;
+}
+.candidate-row:last-child { margin-bottom: 0; }
+.candidate-bar {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.candidate-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 4px;
+}
+.candidate-fill.alt { background: #64748b; }
+
+.uncertainty-banner {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  margin-bottom: 1.25rem;
+  display: none;
+}
+.uncertainty-banner strong { display: block; margin-bottom: 4px; }
 
 .upload-icon { font-size: 1.6rem; margin-bottom: 6px; }
 .upload-label { font-size: 0.92rem; font-weight: 700; color: var(--text); }
